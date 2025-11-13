@@ -1,0 +1,53 @@
+{
+  "articles": {
+    "1": {
+      "id": 1,
+      "title": "Understanding Redux Toolkit",
+      "content": "Redux Toolkit is the official, opinionated, batteries-included toolset for efficient Redux development...",
+      "author": {
+        "name": "Jane Doe",
+        "email": "jane.doe@example.com"
+      },
+      "comments": [
+        {
+          "id": 1,
+          "text": "Great article! Really helped me understand the basics."
+        },
+        {
+          "id": 2,
+          "text": "Can you provide more examples on using createAsyncThunk?"
+        }
+      ]
+    },
+    "2": {
+      "id": 2,
+      "title": "Advanced TypeScript Types",
+      "content": "TypeScript offers several advanced types that can help you write more robust code...",
+      "author": {
+        "name": "John Smith",
+        "email": "john.smith@example.com"
+      },
+      "comments": [
+        {
+          "id": 1,
+          "text": "This was very informative, thanks!"
+        }
+      ]
+    },
+    "3": {
+      "id": 3,
+      "title": "Getting Started with Vite",
+      "content": "Vite is a next-generation frontend tooling that significantly improves the development experience...",
+      "author": {
+        "name": "Alice Johnson",
+        "email": "alice.johnson@example.com"
+      },
+      "comments": [
+        {
+          "id": 1,
+          "text": "This article was very helpful, thank you!"
+        }
+      ]
+    }
+  }
+}
