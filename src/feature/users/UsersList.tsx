@@ -1,21 +1,24 @@
 import { useSelector } from "react-redux";
 import { selectAllUsers, selectTotalUsers } from "./selectors";
+import { UserCard } from "./UserCard";
 
 export function UsersList() {
   const count = useSelector(selectTotalUsers);
   const users = useSelector(selectAllUsers);
 
   return (
-    <div>
-      <div>
-        There are <span>{count}</span> users.{" "}
-        {count === 0 && `Why don't you fetch some more?`}
+    <div style={{ padding: 20 }}>
+      <div style={{ marginBottom: 20, fontSize: "1.2em" }}>
+        There are{" "}
+        <span style={{ fontWeight: "bold", color: "#007bff" }}>{count}</span>{" "}
+        users. {count === 0 && `Why don't you fetch some more?`}
       </div>
-      {users.map((user) => (
-        <div key={user.id}>
-          <div>{`${user.first_name} ${user.last_name}`}</div>
-        </div>
-      ))}
+
+      <div>
+        {users.map((user) => (
+          <UserCard key={user.id} user={user} />
+        ))}
+      </div>
     </div>
   );
 }
