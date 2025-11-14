@@ -1,7 +1,16 @@
-import { configureStore } from "@reduxjs/toolkit";
+import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { articlesReducer } from "feature/articles";
+import { commentsReducer } from "feature/comments";
+import { usersReducer } from "feature/users";
+
+const rootReducer = combineReducers({
+  articles: articlesReducer,
+  users: usersReducer,
+  comments: commentsReducer,
+});
 
 export const store = configureStore({
-  reducer: {},
+  reducer: rootReducer,
 });
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

@@ -1,7 +1,7 @@
 import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
-import { fetchArticle } from "feature/shared";
+import { fetchArticle, type IArticle } from "feature/shared";
 
-const articlesAdapter = createEntityAdapter();
+const articlesAdapter = createEntityAdapter<IArticle>();
 
 export const slice = createSlice({
   name: "articles",

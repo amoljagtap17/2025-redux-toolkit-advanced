@@ -1,7 +1,7 @@
 import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
-import { fetchArticle } from "feature/shared";
+import { fetchArticle, type IComment } from "feature/shared";
 
-const commentsAdapter = createEntityAdapter();
+const commentsAdapter = createEntityAdapter<IComment>();
 
 export const slice = createSlice({
   name: "comments",
