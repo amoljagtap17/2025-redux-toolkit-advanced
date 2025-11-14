@@ -1,0 +1,29 @@
+.label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.medium {
+  font-size: 1rem;
+}
+
+.large {
+  font-size: 1.2rem;
+}
+
+.primary {
+  color: #007bff;
+}
+
+.secondary {
+  color: #6c757d;
+}
+
+.dark {
+  color: #343a40;
+}

@@ -1,0 +1,14 @@
+.header {
+  margin-bottom: 20px;
+}
+
+.count {
+  font-weight: bold;
+  color: #007bff;
+}
+
+.usersList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}

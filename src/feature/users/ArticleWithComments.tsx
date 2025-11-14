@@ -1,7 +1,9 @@
 import type { RootState } from "app/redux";
+import { Card, Heading, Paragraph } from "components/lib";
 import { selectCommentsByIds } from "feature/comments";
 import type { IArticle } from "feature/shared";
 import { useSelector } from "react-redux";
+import styles from "./ArticleWithComments.module.css";
 
 interface ArticleWithCommentsProps {
   article: IArticle;
@@ -14,37 +16,24 @@ export function ArticleWithComments({ article }: ArticleWithCommentsProps) {
   );
 
   return (
-    <div
-      style={{
-        marginBottom: 15,
-        padding: 10,
-        border: "1px solid #ddd",
-        borderRadius: 5,
-      }}
-    >
-      <h5>{article.title}</h5>
-      <p>{article.content}</p>
+    <Card size="small">
+      <Heading level={5}>{article.title}</Heading>
+      <Paragraph>{article.content}</Paragraph>
 
       {articleComments.length > 0 && (
         <>
-          <h6>Comments ({articleComments.length}):</h6>
+          <Heading level={6} color="secondary">
+            Comments ({articleComments.length}):
+          </Heading>
           {articleComments.map((comment) => (
-            <div
-              key={comment.id}
-              style={{
-                marginLeft: 10,
-                fontStyle: "italic",
-                padding: 5,
-                backgroundColor: "#f9f9f9",
-                marginBottom: 5,
-                borderRadius: 3,
-              }}
-            >
-              "{comment.text}"
+            <div key={comment.id} className={styles.commentItem}>
+              <Paragraph size="small" weight="italic" color="secondary">
+                "{comment.text}"
+              </Paragraph>
             </div>
           ))}
         </>
       )}
-    </div>
+    </Card>
   );
 }

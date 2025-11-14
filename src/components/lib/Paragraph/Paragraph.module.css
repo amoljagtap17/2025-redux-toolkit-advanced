@@ -1,0 +1,40 @@
+.paragraph {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.medium {
+  font-size: 1rem;
+}
+
+.large {
+  font-size: 1.1rem;
+}
+
+.normal {
+  font-weight: normal;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.primary {
+  color: #212529;
+}
+
+.secondary {
+  color: #6c757d;
+}
+
+.muted {
+  color: #868e96;
+}

@@ -1,0 +1,8 @@
+.commentItem {
+  margin-left: 10px;
+  padding: 8px;
+  background-color: #f8f9fa;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  border-left: 3px solid #007bff;
+}
