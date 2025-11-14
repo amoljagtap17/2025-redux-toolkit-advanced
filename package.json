@@ -9,7 +9,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "json:server": "json-server db.json --port 5000"
+    "json:server": "json-server db.json --port 4001"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.10.1",

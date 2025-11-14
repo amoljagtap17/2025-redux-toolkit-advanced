@@ -1,29 +1,30 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { normalize } from "normalizr";
 import { axiosInstance } from "utils/axios";
-import { articleEntity } from "./entities";
-import type { IArticle, IAuthor, IComment } from "./types";
+import { articleEntity, commentEntity, userEntity } from "./entities";
 
-export const fetchArticle = createAsyncThunk(
-  "articles/fetchArticle",
-  async (id: string) => {
-    const { data } = await axiosInstance.get(`/articles/${id}`);
+export const fetchArticles = createAsyncThunk(
+  "articles/fetchArticles",
+  async () => {
+    const { data } = await axiosInstance.get(`/data`);
 
-    console.log("aj - data::", data);
+    // Normalize each entity type separately - no transformation needed
+    const normalizedArticles = normalize(data.articles, [articleEntity]);
+    const normalizedUsers = normalize(data.users, [userEntity]);
+    const normalizedComments = normalize(data.comments, [commentEntity]);
 
-    // Normalize the data so reducers can load a predictable payload, like:
-    // `action.payload = { users: {}, articles: {}, comments: {} }`
-    const normalized = normalize<
-      any,
-      {
-        articles: { [key: string]: IArticle };
-        users: { [key: string]: IAuthor };
-        comments: { [key: string]: IComment };
-      }
-    >(data, articleEntity);
+    // Combine all normalized entities
+    const entities = {
+      articles: normalizedArticles.entities.articles || {},
+      users: normalizedUsers.entities.users || {},
+      comments: normalizedComments.entities.comments || {},
+    };
 
-    console.log("aj - normalized::", normalized);
+    /* console.log("aj - all articles normalized::", {
+      entities,
+      result: normalizedArticles.result,
+    }); */
 
-    return normalized.entities;
+    return entities;
   }
 );

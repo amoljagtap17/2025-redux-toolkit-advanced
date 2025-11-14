@@ -1,3 +1,4 @@
+import type { RootState } from "app/redux";
 import { usersAdapter } from "./slice";
 
 export const {
@@ -6,4 +7,4 @@ export const {
   selectEntities: selectUserEntities,
   selectAll: selectAllUsers,
   selectTotal: selectTotalUsers,
-} = usersAdapter.getSelectors((state) => state.users);
+} = usersAdapter.getSelectors((state: RootState) => state.users);

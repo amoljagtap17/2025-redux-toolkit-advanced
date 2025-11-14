@@ -1,62 +1,72 @@
 {
-  "articles": [
-    {
-      "id": 1,
-      "title": "Understanding Redux Toolkit",
-      "content": "Redux Toolkit is the official, opinionated, batteries-included toolset for efficient Redux development...",
-      "author": {
+  "data": {
+    "articles": [
+      {
+        "id": 1,
+        "title": "Understanding Redux Toolkit",
+        "content": "Redux Toolkit is the official, opinionated, batteries-included toolset for efficient Redux development",
+        "authorId": 1,
+        "commentIds": [1, 2]
+      },
+      {
+        "id": 2,
+        "title": "Advanced Patterns in Redux Toolkit",
+        "content": "Explore advanced patterns and best practices for using Redux Toolkit in large-scale applications.",
+        "authorId": 2,
+        "commentIds": [3]
+      },
+      {
+        "id": 3,
+        "title": "Async Thunks with Redux Toolkit",
+        "content": "Learn how to handle asynchronous logic in your Redux applications using createAsyncThunk.",
+        "authorId": 3,
+        "commentIds": [4, 5]
+      }
+    ],
+    "users": [
+      {
         "id": 1,
         "name": "Jane Doe",
         "first_name": "Jane",
         "last_name": "Doe",
         "email": "jane.doe@example.com"
       },
-      "comments": [
-        {
-          "id": 1,
-          "text": "Great article! Really helped me understand the basics."
-        },
-        {
-          "id": 2,
-          "text": "Can you provide more examples on using createAsyncThunk?"
-        }
-      ]
-    },
-    {
-      "id": 2,
-      "title": "Advanced TypeScript Types",
-      "content": "TypeScript offers several advanced types that can help you write more robust code...",
-      "author": {
+      {
         "id": 2,
         "name": "John Smith",
         "first_name": "John",
         "last_name": "Smith",
         "email": "john.smith@example.com"
       },
-      "comments": [
-        {
-          "id": 1,
-          "text": "This was very informative, thanks!"
-        }
-      ]
-    },
-    {
-      "id": 3,
-      "title": "Getting Started with Vite",
-      "content": "Vite is a next-generation frontend tooling that significantly improves the development experience...",
-      "author": {
+      {
         "id": 3,
         "name": "Alice Johnson",
         "first_name": "Alice",
         "last_name": "Johnson",
         "email": "alice.johnson@example.com"
+      }
+    ],
+    "comments": [
+      {
+        "id": 1,
+        "text": "Great article! Really helped me understand the basics."
       },
-      "comments": [
-        {
-          "id": 1,
-          "text": "This article was very helpful, thank you!"
-        }
-      ]
-    }
-  ]
+      {
+        "id": 2,
+        "text": "Can you provide more examples on using createAsyncThunk?"
+      },
+      {
+        "id": 3,
+        "text": "I found this very informative, thanks for sharing!"
+      },
+      {
+        "id": 4,
+        "text": "Looking forward to more articles like this."
+      },
+      {
+        "id": 5,
+        "text": "This clarified a lot of my doubts about Redux Toolkit."
+      }
+    ]
+  }
 }
