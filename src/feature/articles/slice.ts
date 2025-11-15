@@ -1,4 +1,5 @@
 import { createEntityAdapter, createSlice } from "@reduxjs/toolkit";
+import { api } from "app/api";
 import { addComment, fetchArticles, type IArticle } from "feature/shared";
 
 const articlesAdapter = createEntityAdapter<IArticle>();
@@ -9,6 +10,7 @@ export const slice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
+      // Keep existing thunk support
       .addCase(fetchArticles.fulfilled, (state, action) => {
         if (action.payload.articles) {
           articlesAdapter.upsertMany(state, action.payload.articles);
@@ -26,6 +28,13 @@ export const slice = createSlice({
             },
           });
         }
+      })
+      // Add RTK Query support
+      .addMatcher(api.endpoints.getData.matchFulfilled, (state, action) => {
+        articlesAdapter.upsertMany(
+          state,
+          Object.values(action.payload.articles.entities)
+        );
       });
   },
 });

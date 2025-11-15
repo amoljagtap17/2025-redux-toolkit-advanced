@@ -1,4 +1,5 @@
 import { combineReducers, configureStore } from "@reduxjs/toolkit";
+import { api } from "app/api";
 import { articlesReducer } from "feature/articles";
 import { commentsReducer } from "feature/comments";
 import { usersReducer } from "feature/users";
@@ -7,10 +8,13 @@ const rootReducer = combineReducers({
   articles: articlesReducer,
   users: usersReducer,
   comments: commentsReducer,
+  [api.reducerPath]: api.reducer,
 });
 
 export const store = configureStore({
   reducer: rootReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(api.middleware),
 });
 
 store.subscribe(() => {

@@ -5,8 +5,8 @@ import { UserCard } from "./UserCard";
 import styles from "./UsersList.module.css";
 
 export function UsersList() {
-  const count = useSelector(selectTotalUsers);
   const users = useSelector(selectAllUsers);
+  const count = useSelector(selectTotalUsers);
 
   return (
     <Container size="large">
