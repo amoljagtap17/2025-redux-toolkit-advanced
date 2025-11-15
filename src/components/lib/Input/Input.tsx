@@ -3,6 +3,7 @@ import styles from "./Input.module.css";
 
 interface InputProps {
   value: string;
+  id: string;
   onChange: (value: string) => void;
   placeholder?: string;
   disabled?: boolean;
@@ -14,6 +15,7 @@ interface InputProps {
 
 export function Input({
   value,
+  id,
   onChange,
   placeholder,
   disabled = false,
@@ -37,6 +39,7 @@ export function Input({
 
   return (
     <input
+      id={id}
       type={type}
       value={value}
       onChange={handleChange}

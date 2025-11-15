@@ -6,6 +6,8 @@ interface ButtonProps {
   onClick?: () => void;
   variant?: "primary" | "secondary";
   className?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
 }
 
 export function Button({
@@ -13,11 +15,18 @@ export function Button({
   onClick,
   variant = "secondary",
   className = "",
+  type = "button",
+  disabled = false,
 }: ButtonProps) {
   const buttonClass = `${styles.button} ${styles[variant]} ${className}`.trim();
 
   return (
-    <button className={buttonClass} onClick={onClick}>
+    <button
+      className={buttonClass}
+      onClick={onClick}
+      type={type}
+      disabled={disabled}
+    >
       {children}
     </button>
   );

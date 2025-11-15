@@ -7,7 +7,23 @@ const articlesAdapter = createEntityAdapter<IArticle>();
 export const slice = createSlice({
   name: "articles",
   initialState: articlesAdapter.getInitialState(),
-  reducers: {},
+  reducers: {
+    addArticle: (state, action) => {
+      // Generate a new ID based on existing articles
+      const existingIds = Object.keys(state.entities).map(Number);
+      const newId = existingIds.length > 0 ? Math.max(...existingIds) + 1 : 1;
+
+      const newArticle: IArticle = {
+        id: newId,
+        title: action.payload.title,
+        content: action.payload.content,
+        authorId: action.payload.authorId,
+        commentIds: [],
+      };
+
+      articlesAdapter.addOne(state, newArticle);
+    },
+  },
   extraReducers: (builder) => {
     builder
       // Keep existing thunk support
@@ -39,4 +55,5 @@ export const slice = createSlice({
   },
 });
 
+export const { addArticle } = slice.actions;
 export const articlesReducer = slice.reducer;
