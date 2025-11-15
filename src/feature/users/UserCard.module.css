@@ -2,15 +2,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 4px 0;
 }
 
 .userInfo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .email {
   font-size: 0.85rem;
-  color: #6c757d;
+  color: #666;
+  font-style: italic;
+  letter-spacing: 0.3px;
 }

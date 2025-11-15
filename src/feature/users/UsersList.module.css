@@ -1,14 +1,21 @@
 .header {
-  margin-bottom: 20px;
+  margin-bottom: 32px;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #fafafa 0%, #fff 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .count {
-  font-weight: bold;
-  color: #007bff;
+  font-weight: 800;
+  color: #000;
+  font-size: 1.2em;
+  text-decoration: underline;
+  text-decoration-color: #ddd;
 }
 
 .usersList {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
 }

@@ -1,6 +1,7 @@
 .paragraph {
-  margin-bottom: 10px;
-  line-height: 1.5;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  color: inherit;
 }
 
 .small {
@@ -8,19 +9,19 @@
 }
 
 .medium {
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .large {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .normal {
-  font-weight: normal;
+  font-weight: 400;
 }
 
 .bold {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .italic {
@@ -28,13 +29,13 @@
 }
 
 .primary {
-  color: #212529;
+  color: #333;
 }
 
 .secondary {
-  color: #6c757d;
+  color: #666;
 }
 
 .muted {
-  color: #868e96;
+  color: #999;
 }

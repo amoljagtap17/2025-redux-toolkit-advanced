@@ -1,26 +1,27 @@
 .container {
   width: 100%;
   margin: 0 auto;
+  background-color: #fff;
 }
 
 .small {
   max-width: 600px;
-  padding: 10px;
+  padding: 16px;
 }
 
 .medium {
   max-width: 800px;
-  padding: 15px;
+  padding: 20px;
 }
 
 .large {
   max-width: 1200px;
-  padding: 20px;
+  padding: 24px;
 }
 
 .full {
   max-width: 100%;
-  padding: 20px;
+  padding: 24px;
 }
 
 .flex {
@@ -44,5 +45,5 @@
 }
 
 .gap {
-  gap: 15px;
+  gap: 20px;
 }
