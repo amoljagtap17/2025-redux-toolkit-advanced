@@ -1,5 +1,5 @@
-import { useSelector } from "react-redux";
 import { Container, Heading, Label } from "components/lib";
+import { useSelector } from "react-redux";
 import { selectAllUsers, selectTotalUsers } from "./selectors";
 import { UserCard } from "./UserCard";
 import styles from "./UsersList.module.css";
